@@ -17,6 +17,7 @@
     "*.{js,ts,css,md}": "prettier --write"
   },
   "devDependencies": {
+    "@types/figlet": "^1.7.0",
     "@types/node": "^24.10.0",
     "chalk": "^4.1.2",
     "husky": "^9.1.7",
@@ -24,5 +25,11 @@
     "prettier": "^3.6.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@types/prompts": "^2.4.9",
+    "figlet": "^1.9.3",
+    "prompts": "^2.4.2",
+    "simple-git": "^3.30.0"
   }
 }

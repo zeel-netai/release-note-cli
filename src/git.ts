@@ -32,3 +32,23 @@ export const getCommitsSince = async (path: string, since: Date): Promise<number
     return 0
   }
 }
+
+export const getCommitMessagesSince = async (path: string, since: Date): Promise<Record<string, string[]>> => {
+  try {
+    const git = simpleGit(path)
+    const log = await git.log({ '--since': since.toISOString() })
+    const commitMessages = log.all.reduce(
+      (a, c) => {
+        const date = c.date.split('T')[0] as string
+        a[date] = a[date] ? [...a[date], c.message] : [c.message]
+        return a
+      },
+      {} as Record<string, string[]>
+    )
+    fs.writeFileSync('commit_messages.json', JSON.stringify(commitMessages))
+    return commitMessages
+  } catch (error: any) {
+    console.error(chalk.red(`Error: An error occurred while fetching commit messages: ${error.message}`))
+    return {}
+  }
+}

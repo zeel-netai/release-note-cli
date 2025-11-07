@@ -39,3 +39,34 @@ export const askForApiKey = async (llm: string) => {
   })
   return response.apiKey
 }
+
+export const askForSinceDate = async (): Promise<Date> => {
+  const response = await prompts([
+    {
+      type: 'number',
+      name: 'year',
+      message: 'Please enter the year (YYYY):',
+      initial: new Date().getFullYear(),
+      min: 1970,
+      max: new Date().getFullYear(),
+    },
+    {
+      type: 'number',
+      name: 'month',
+      message: 'Please enter the month (1-12):',
+      initial: new Date().getMonth() + 1,
+      min: 1,
+      max: 12,
+    },
+    {
+      type: 'number',
+      name: 'day',
+      message: 'Please enter the day (1-31):',
+      initial: new Date().getDate(),
+      min: 1,
+      max: 31,
+    },
+  ])
+
+  return new Date(response.year, response.month - 1, response.day)
+}

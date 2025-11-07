@@ -1,5 +1,6 @@
-import { showWelcomeMessage, askForGitRepoPath, askForLlm, askForApiKey } from './cli.js'
-import { validateGitRepo } from './git.js'
+import { showWelcomeMessage, askForGitRepoPath, askForSinceDate } from './cli.js'
+import { validateGitRepo, getCommitsSince } from './git.js'
+import chalk from 'chalk'
 
 const run = async () => {
   showWelcomeMessage()
@@ -10,10 +11,10 @@ const run = async () => {
     process.exit(1)
   }
 
-  const llm = await askForLlm()
-  const apiKey = await askForApiKey(llm)
-  // TODO: Use the repoPath to get the git commits
-  // TODO: Save the API key and use it to generate release notes
+  const sinceDate = await askForSinceDate()
+  const commitCount = await getCommitsSince(repoPath, sinceDate)
+
+  console.log(chalk.green(`Found ${commitCount} commits in '${repoPath}' since ${sinceDate.toLocaleDateString()}.`))
 }
 
 run()

@@ -21,3 +21,14 @@ export const validateGitRepo = async (path: string): Promise<boolean> => {
     return false
   }
 }
+
+export const getCommitsSince = async (path: string, since: Date): Promise<number> => {
+  try {
+    const git = simpleGit(path)
+    const log = await git.log({ '--since': since.toISOString() })
+    return log.total
+  } catch (error: any) {
+    console.error(chalk.red(`Error: An error occurred while fetching commits: ${error.message}`))
+    return 0
+  }
+}
